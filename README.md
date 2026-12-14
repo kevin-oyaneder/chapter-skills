@@ -38,10 +38,3 @@ Skills de Claude Code compartidas con el Chapter. Cada skill vive en `skills/<no
 - La copia al portapapeles usa `pbcopy` (macOS), `clip` (Windows) o `xclip` (Linux). Probada solo en macOS.
 - Usa Conventional Commits solo si el repositorio ya lo usa.
 
----
-
-## Agregar una skill nueva
-
-1. Crea `skills/<nombre-en-kebab-case>/SKILL.md` con `name` y `description` en el frontmatter.
-2. Agrégala a la tabla de arriba y documenta: qué hace, cuándo usarla, cómo acceder, cómo usarla y limitaciones.
-3. No incluyas datos reales de clientes, cuentas ni credenciales.
