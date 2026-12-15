@@ -35,6 +35,8 @@ Skills de Claude Code compartidas con el Chapter. Cada skill vive en `skills/<no
 - No hace commit, push ni `git add` por su cuenta. Solo commitea si se lo pides.
 - Los archivos nuevos sin seguimiento no aparecen en el diff; avisa de ellos pero no los analiza.
 - Decide si dos cambios están relacionados leyendo el diff, así que puede equivocarse. Propone y pregunta.
-- La copia al portapapeles usa `pbcopy` (macOS), `clip` (Windows) o `xclip` (Linux). Probada solo en macOS.
+- La copia al portapapeles usa `pbcopy` (macOS), `clip` (Windows) o `xclip` (Linux). Probada solo en macOS; en Windows las tildes podrían corromperse igual.
+- En macOS fija `LC_ALL=en_US.UTF-8` al copiar, porque sin él las tildes salen como `√≥`. Necesita que ese idioma exista en el sistema (viene por defecto).
+- Si ya tienes una skill personal con el mismo nombre en `~/.claude/skills/`, esa tiene prioridad sobre la del proyecto. Bórrala o reemplázala.
 - Usa Conventional Commits solo si el repositorio ya lo usa.
 

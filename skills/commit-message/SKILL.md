@@ -1,7 +1,7 @@
 ---
 name: commit-message
 description: Redacta mensajes de commit claros con título imperativo, y cuerpo con dónde, qué y por qué, y los copia al portapapeles. Se usa cuando el usuario va a hacer un commit o pide un mensaje de commit. No hace commit por su cuenta. Respeta Conventional Commits solo si el repositorio ya lo usa.
-allowed-tools: Bash(git status *), Bash(git diff *), Bash(git log *), Bash(pbcopy *), Bash(clip *), Bash(xclip *)
+allowed-tools: Bash(git status *), Bash(git diff *), Bash(git log *), Bash(LC_ALL=en_US.UTF-8 pbcopy *), Bash(clip *), Bash(xclip *)
 ---
 
 # Mensaje de commit
@@ -21,7 +21,7 @@ Esta skill redacta el mensaje y lo deja en el portapapeles. No ejecuta `git comm
 4. Revisa `git log -10 --oneline` para detectar el estilo del repositorio. Si los commits previos siguen Conventional Commits (`feat:`, `fix:`...), úsalo. Si no, no agregues prefijo.
 5. Redacta el mensaje con la estructura de abajo y muéstralo en un único bloque de código, sin texto adicional dentro.
 6. Cópialo al portapapeles según el sistema operativo, pasando el mensaje por heredoc:
-   - macOS: `pbcopy <<'EOF' ... EOF`
+   - macOS: `LC_ALL=en_US.UTF-8 pbcopy <<'EOF' ... EOF`. Sin ese prefijo las tildes y la ñ se corrompen (`ó` queda como `√≥`).
    - Windows (Git Bash): `clip <<'EOF' ... EOF`
    - Linux: `xclip -selection clipboard <<'EOF' ... EOF`
 7. Avisa que quedó copiado y que puede pegarlo donde prefiera. Ofrece hacer el commit solo si el usuario lo pide.
